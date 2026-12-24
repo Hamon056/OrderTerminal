@@ -10,9 +10,6 @@
     <AssemblyName>OrderTerminal</AssemblyName>
   </PropertyGroup>
 
-  <!-- Этапы 5–7: папки media (звуковые сигналы) и help (текстовые документы)
-       лежат в корне репозитория и копируются в каталог программы при сборке,
-       чтобы относительные пути media\... и help\... работали на любом компьютере. -->
   <ItemGroup>
     <None Include="../../media/**/*.wav" Link="media/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../help/**/*.txt" Link="help/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />

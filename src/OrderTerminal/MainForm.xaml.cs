@@ -13,12 +13,8 @@ using OrderTerminal.Modules;
 namespace OrderTerminal
 {
     /// <summary>
-    /// Главная форма терминала выдачи заказов «Городская Доставка» (вариант 22).
+    /// Главная форма терминала выдачи заказов «Городская Доставка» 
     /// Четыре экрана: главное меню, режим получателя, режим курьера,
-    /// просмотр документов. Методы формы — по UML-схеме: ShowMainMenu,
-    /// OpenRecipientMode, OpenCourierMode, ShowStorageRules, UpdateCellDisplay.
-    /// Интерфейс — этап 1.2, обработчики — этап 2, клавиатура — этап 3,
-    /// связывание — этап 4, анимация — этап 5, документы — этап 6, аудио — этап 7.
     /// </summary>
     public partial class MainForm : Window
     {
@@ -27,10 +23,10 @@ namespace OrderTerminal
         private readonly CellController cellController = new CellController();
 
         // Модули терминала
-        private readonly StorageRulesService rulesService = new StorageRulesService(); // этап 6
-        private readonly AudioNotifier audio = new AudioNotifier();                    // этап 7
-        private readonly AnimationModule animationR;  // анимация экрана получателя (этап 5)
-        private readonly AnimationModule animationC;  // анимация экрана курьера (этап 5)
+        private readonly StorageRulesService rulesService = new StorageRulesService(); 
+        private readonly AudioNotifier audio = new AudioNotifier();                    
+        private readonly AnimationModule animationR;  // анимация экрана получателя 
+        private readonly AnimationModule animationC;  // анимация экрана курьера 
 
         // Состояние экрана получателя
         private Order currentOrder;  // заказ, найденный по коду
@@ -49,13 +45,13 @@ namespace OrderTerminal
             animationR = new AnimationModule(rectDoorR);
             animationC = new AnimationModule(rectDoorC);
 
-            // Схемы пункта выдачи: 12 ячеек-кнопок на каждом экране (этап 1.2)
+            // Схемы пункта выдачи: 12 ячеек-кнопок на каждом экране 
             BuildScheme(picSchemeR, schemeRCell_Click, schemeRCell_MouseRightButtonUp);
             BuildScheme(picSchemeC, schemeCCell_Click, null);
             SyncCells();        // заказы, ожидающие получения, занимают ячейки
             UpdateCellDisplay();
 
-            // Этап 4 — связывание обработчиков с элементами интерфейса.
+            // связывание обработчиков с элементами интерфейса.
             // Подписка выполняется оператором += программно (в конструкторе формы).
             PreviewKeyDown += MainForm_PreviewKeyDown;              // клавиатура (этап 3)
             Loaded += MainForm_Loaded;                               // загрузка формы
@@ -82,7 +78,7 @@ namespace OrderTerminal
             btnMenuD.Click += btnMenuD_Click;                         // назад
         }
 
-        // Загрузка формы: приветственное аудио (этап 7)
+        // Загрузка формы: приветственное аудио 
         private void MainForm_Loaded(object sender, RoutedEventArgs e)
         {
             audio.PlayWelcome();
@@ -192,7 +188,7 @@ namespace OrderTerminal
         }
 
         // ---------------------------------------------------------------------
-        // Этап 3 — обработчики событий клавиатуры: Enter, Delete, F1, Escape.
+        // обработчики событий клавиатуры: Enter, Delete, F1, Escape.
         // ---------------------------------------------------------------------
         private void MainForm_PreviewKeyDown(object sender, KeyEventArgs e)
         {
@@ -239,7 +235,7 @@ namespace OrderTerminal
                     }
                     break;
 
-                case Key.F1: // условия хранения (этап 6); повторное нажатие закрывает
+                case Key.F1: // условия хранения; повторное нажатие закрывает
                     if (rulesPanel.Visibility == Visibility.Visible)
                     {
                         BackFromRules();
@@ -331,7 +327,7 @@ namespace OrderTerminal
 
         // ---------------------------------------------------------------------
         // Экран получателя: поиск заказа, подсветка и открытие ячейки,
-        // подтверждение выдачи (этап 2 — логика предметной области).
+        // подтверждение выдачи.
         // ---------------------------------------------------------------------
 
         private void btnFind_Click(object sender, RoutedEventArgs e)
@@ -446,7 +442,7 @@ namespace OrderTerminal
         private void btnHelp_Click(object sender, RoutedEventArgs e)
         {
             prevPanel = recipientPanel;
-            ShowInstruction(); // документ 2 (этап 6)
+            ShowInstruction(); 
         }
 
         private void btnMenuR_Click(object sender, RoutedEventArgs e)
@@ -689,7 +685,7 @@ namespace OrderTerminal
             audio.PlayCellOpen();
             lblChosenCell.Text = "Ячейка № " + cell.Number;
             lblDoorC.Text = "Ячейка № " + cell.Number + " открывается…";
-            animationC.OpenDoor(); // движение дверцы (этап 5)
+            animationC.OpenDoor(); // движение дверцы
             btnPlace.IsEnabled = true;
             SetStatus("Ячейка № " + cell.Number +
                       " открыта. Введите код заказа (6 цифр) и нажмите «Разместить» (Enter).");
@@ -697,7 +693,7 @@ namespace OrderTerminal
         }
 
         // ---------------------------------------------------------------------
-        // Этап 6 — экран просмотра текстовых документов.
+        // экран просмотра текстовых документов.
         // ---------------------------------------------------------------------
 
         private void btnMenuD_Click(object sender, RoutedEventArgs e)
@@ -716,7 +712,7 @@ namespace OrderTerminal
             };
 
             // Каждая строка файла — отдельный абзац: документ отображается
-            // полностью, включая переносы строк (требование этапа 6)
+            // полностью, включая переносы строк
             foreach (string line in text.Split('\n'))
             {
                 document.Blocks.Add(new Paragraph(new Run(line.TrimEnd('\r')))
@@ -750,7 +746,7 @@ namespace OrderTerminal
             lblStatus.Text = text;
         }
 
-        // Дверца ячейки получателя открылась полностью (событие этапа 5)
+        // Дверца ячейки получателя открылась полностью 
         private void animationR_DoorOpened(object sender, EventArgs e)
         {
             if (openedCellR > 0)
@@ -759,7 +755,7 @@ namespace OrderTerminal
             }
         }
 
-        // Дверца ячейки курьера открылась полностью (событие этапа 5)
+        // Дверца ячейки курьера открылась полностью 
         private void animationC_DoorOpened(object sender, EventArgs e)
         {
             if (chosenCellC > 0)

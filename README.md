@@ -10,9 +10,7 @@
   аудио — «ячейка открыта».
 - **Среда разработки:** Visual Studio 2022, язык C#, технология WPF
   (.NET 8, Windows Presentation Foundation).
-- **Автор:** (Фамилия Имя Отчество), группа ИСП-3, 3 курс, специальность
-  09.02.07 «Информационные системы и программирование».
-
+- **Автор:** Шмыков Вадим и Алексей трухтанов, группа ИСП-3.1
 ## Описание программы
 
 Киоск-приложение терминала самовыдачи заказов. После запуска открывается
@@ -47,24 +45,24 @@
 
 ```
 OrderTerminal/
-├── README.md            — описание проекта (этап 8)
+├── README.md            — описание проекта 
 ├── .gitignore           — без bin/, obj/, .vs/
-├── docs/                — диаграммы: Use Case, UML, алгоритм, схема взаимодействия
-├── help/                — текстовые документы (этап 6)
+├── docs/                — диаграммы: Use Case, UML, алгоритм
+├── help/                — текстовые документы 
 │   ├── instruction.txt  — инструкция получателя
-│   └── storage_rules.txt — условия хранения заказов (вариант 22)
-├── media/               — звуковые сигналы (этап 7)
+│   └── storage_rules.txt — условия хранения заказов 
+├── media/               — звуковые сигналы 
 │   ├── beep.wav         — успешная операция
 │   ├── error.wav        — ошибка
 │   ├── welcome.wav      — приветствие
-│   └── cell_open.wav    — «ячейка открыта» (вариант 22)
+│   └── cell_open.wav    — «ячейка открыта» 
 └── src/OrderTerminal/   — исходный код
     ├── Model/           — Order, OrderItem, Cell (модели)
-    ├── Control/         — OrderController, CellController (бизнес-логика, этап 2)
-    ├── Modules/         — AnimationModule (этап 5), StorageRulesService (этап 6),
-    │                      AudioNotifier (этап 7)
-    ├── MainForm.xaml    — главное меню и экраны режимов (этап 1.2)
-    └── MainForm.xaml.cs — обработчики, клавиатура, связывание (этапы 2–4)
+    ├── Control/         — OrderController, CellController 
+    ├── Modules/         — AnimationModule , StorageRulesService ,
+    │                      AudioNotifier 
+    ├── MainForm.xaml    — главное меню и экраны режимов 
+    └── MainForm.xaml.cs — обработчики, клавиатура, связывание 
 ```
 
 ## Соответствие этапам методических указаний
@@ -124,21 +122,3 @@ OrderTerminal/
 | tmrHighlight (AnimationModule) | Tick | tmrHighlight_Tick | мигание подсветки ячейки |
 | tmrDoor (AnimationModule) | Tick | tmrDoor_Tick | движение дверцы ячейки |
 
-## Публикация в Git (этап 8)
-
-```bash
-git init
-git add .
-git commit -m "Этап 1.1: диаграммы Use Case и UML"
-git commit -m "Этап 1.2: главное меню и экраны режимов терминала"
-git commit -m "Этап 2: контроллеры заказов и ячеек"
-git commit -m "Этап 3: обработка клавиатуры"
-git commit -m "Этап 4: связывание обработчиков"
-git commit -m "Этапы 5–7: модули анимации, текста и аудио"
-git commit -m "Этап 8: README и публикация"
-git remote add origin https://github.com/<логин>/order-terminal.git
-git push -u origin main
-```
-
-Каждый этап — отдельный коммит с осмысленным сообщением; репозиторий
-публичный, открывается по ссылке без авторизации.

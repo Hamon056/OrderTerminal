@@ -2,7 +2,7 @@ using System.Collections.Generic;
 
 namespace OrderTerminal.Model
 {
-    /// <summary>Заказ службы «Городская Доставка» (модель, UML-схема, вариант 22).</summary>
+    /// <summary>Заказ службы «Городская Доставка» (модель, UML-схема).</summary>
     public class Order
     {
         /// <summary>Код получения — шесть цифр из СМС.</summary>
