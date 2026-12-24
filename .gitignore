@@ -1,0 +1,11 @@
+# Каталоги сборки и локальные файлы Visual Studio
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.rsuser
+
+# Временные файлы ОС
+Thumbs.db
+.DS_Store
